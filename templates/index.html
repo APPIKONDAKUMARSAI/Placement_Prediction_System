@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Placement Prediction System</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .btn-custom {
+            background-color: #4e73df;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-custom:hover {
+            background-color: #2e59d9;
+        }
+
+        .result-box {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card p-4 fade-in">
+        <h2 class="text-center mb-4"> 👨‍🎓 Placement Prediction System </h2>
+
+        <form action="/predict" method="post">
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label>IQ</label>
+                    <input type="number" step="any" name="IQ"
+                           class="form-control"
+                           placeholder="Enter IQ score (e.g., 120)"
+                           required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Prev_Sem_Result</label>
+                    <input type="number" step="any" name="Prev Sem Result"
+                           class="form-control"
+                           placeholder="Enter previous semester % (e.g., 85)"
+                           required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>CGPA</label>
+                    <input type="number" step="any" name="CGPA"
+                           class="form-control"
+                           placeholder="Enter CGPA (e.g., 8.5)"
+                           required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Academic_Performance</label>
+                    <input type="number" step="any" name="Academic Performance"
+                           class="form-control"
+                           placeholder="Rate academic performance (0–10)"
+                           required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Internship_Experience</label>
+                    <input type="number" step="any" name="Internship Experience"
+                           class="form-control"
+                           placeholder="0 or 1" (e.g.YES-1 or NO - 0)"
+                           required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Extra_Curricular_Score</label>
+                    <input type="number" step="any" name="Extra Curricular Score"
+                           class="form-control"
+                           placeholder="Extra curricular score (0–10)"
+                           required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Communication_Skills</label>
+                    <input type="number" step="any" name="Communication Skills"
+                           class="form-control"
+                           placeholder="Communication rating (0–10)"
+                           required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Projects_Completed</label>
+                    <input type="number" step="any" name="Projects Completed"
+                           class="form-control"
+                           placeholder="Number of completed projects (e.g., 3)"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-custom w-50 mt-3">Predict</button>
+            </div>
+        </form>
+
+        {% if prediction_text %}
+        <div class="alert mt-4 text-center result-box 
+            {% if 'Placed' in prediction_text %}
+                alert-success
+            {% else %}
+                alert-danger
+            {% endif %}
+        ">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
